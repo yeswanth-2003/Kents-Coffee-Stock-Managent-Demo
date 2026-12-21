@@ -1,0 +1,1 @@
+{"name":"kents-stock","private":true,"engines":{"node":">=20"},"scripts":{"postinstall":"npm install --prefix server && npm install --prefix client","build":"npm run build --prefix client","start":"node server/server.js"}}

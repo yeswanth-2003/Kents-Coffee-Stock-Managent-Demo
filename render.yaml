@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: kents-stock
+    runtime: node
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: MONGO_URI
+        sync: false
