@@ -23,11 +23,19 @@ const pick = b => Object.fromEntries(['name', 'category', 'size', 'lowLimit', 'h
   .filter(k => b[k] !== undefined).map(k => [k, b[k]]));
 
 const app = express();
+app.set('trust proxy', 1);
 app.use(express.json());
 app.get('/health', (req, res) => res.status(200).send('OK'));
 app.get('/api/health', (req, res) => {
   const connected = mongoose.connection.readyState === 1;
   res.status(connected ? 200 : 503).json({ status: connected ? 'ok' : 'unavailable' });
+});
+app.use((req, res, next) => {
+  const ownerIp = process.env.OWNER_IP?.trim();
+  if (req.method === 'GET' && req.path === '/' && req.ip !== ownerIp) {
+    console.log(JSON.stringify({ event: 'website_visit', timestamp: new Date().toISOString(), ip: req.ip }));
+  }
+  next();
 });
 app.use(express.static(fileURLToPath(new URL('../client/dist', import.meta.url))));
 

@@ -16,6 +16,10 @@ This repository includes a Render Blueprint (`render.yaml`) for one web service.
 
 The service builds the React client and serves it, the API, and `/api/health` from the same Node process. Visiting the app wakes a sleeping free-tier service; the first load can take up to a minute, and the page retries automatically. Render free services still sleep after inactivity, so continuous uptime requires a paid instance.
 
+### Website visitor IPs
+
+The server logs each homepage visit as a `website_visit` event with its timestamp and client IP. In Render, open the service's **Logs** page and search for `website_visit`. The IP is logged only on the server, not sent to the browser. To omit your own visits, set the optional `OWNER_IP` environment variable in Render to your public IP address. If it is unset, your visits are logged too. The IP identifies a network connection, not necessarily a specific person, and may change or be shared.
+
 ### Optional scheduled keep-awake ping
 
 The `.github/workflows/render-keepalive.yml` workflow requests `/health` every 5 minutes. To enable it, add a GitHub Actions repository variable named `RENDER_SERVICE_URL` with the service's base URL (for example, `https://kents-stock.onrender.com`), then ensure the workflow is on the repository's default branch. The schedule is best-effort and can be delayed by GitHub; it is not an uptime guarantee.
