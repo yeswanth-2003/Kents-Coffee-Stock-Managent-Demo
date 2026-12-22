@@ -18,7 +18,7 @@ The service builds the React client and serves it, the API, and `/api/health` fr
 
 ### Optional scheduled keep-awake ping
 
-The `.github/workflows/render-keepalive.yml` workflow requests `/health` every 10 minutes. To enable it, add a GitHub Actions repository variable named `RENDER_SERVICE_URL` with the service's base URL (for example, `https://kents-stock.onrender.com`), then ensure the workflow is on the repository's default branch. The schedule is best-effort and can be delayed by GitHub; it is not an uptime guarantee.
+The `.github/workflows/render-keepalive.yml` workflow requests `/health` every 5 minutes. To enable it, add a GitHub Actions repository variable named `RENDER_SERVICE_URL` with the service's base URL (for example, `https://kents-stock.onrender.com`), then ensure the workflow is on the repository's default branch. The schedule is best-effort and can be delayed by GitHub; it is not an uptime guarantee.
 
 An always-awake free service uses about 720–744 of Render's 750 monthly free instance hours, so it leaves little free capacity for other services in the same workspace. Use a paid instance for reliable, continuous uptime.
 
